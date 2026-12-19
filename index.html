@@ -105,6 +105,7 @@
     .photo-wrapper::before { content: '\2665'; position: absolute; top: -.55rem; left: calc(50% - .65rem); width: 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; background: #d98691; color: white; font: .75rem Arial,sans-serif; box-shadow: 0 2px 6px #39252a44; z-index: 1; }
     .photo-wrapper img { display: block; position: relative; width: 100%; max-height: 32rem; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.94); }
     #surat-content > .back-button { margin: 0 0 1.3rem; }
+    #back-from-letter, #back-from-wishes { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 6; margin: 0; box-shadow: 0 6px 24px #0005; backdrop-filter: blur(12px); }
     .closing-line { text-align: center; color: var(--gold); font-family: var(--serif); font-style: italic; font-size: .95rem; padding: 1.5rem 0 4rem; }
     #music-toggle { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 5; display: none; border: 1px solid #d9b77955; color: var(--cream); background: #2b2220eF; border-radius: 999px; padding: .62rem .9rem; cursor: pointer; font: .75rem Arial,sans-serif; box-shadow: 0 6px 24px #0004; backdrop-filter: blur(12px); }
     #music-toggle.visible { display: inline-flex; align-items: center; gap: .45rem; animation: arrive .5s both; }
