@@ -186,6 +186,34 @@
     .page-entering { animation: page-enter .62s cubic-bezier(.2,.7,.2,1) both; }
     @keyframes page-enter { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
     @media (max-width: 370px) { .choice-screen { padding-inline: .3rem; } .choice-grid { gap: .55rem; } .choice-card { min-height: 8.5rem; border-radius: 1rem; } }
+    /* Keep the entry screens comfortable within the visible height on phones. */
+    @media (max-width: 600px) and (max-height: 900px) {
+      #opening-screen { min-height: 100svh; padding: .75rem 1rem; }
+      .opening-card { padding: .25rem .75rem; }
+      .opening-card h1 { margin: .55rem 0; font-size: clamp(1.9rem, 8vw, 2.65rem); line-height: 1.12; }
+      .opening-card .intro { margin-bottom: .75rem; font-size: .92rem; line-height: 1.55; }
+      .birthday-icons { margin-bottom: .45rem; font-size: 1.2rem; }
+      .envelope-sticker { width: min(64vw, 14rem); height: 9.25rem; margin: .65rem auto .8rem; }
+      .envelope-back, .envelope-front { inset: .9rem .15rem 1.55rem; }
+      .envelope-flap { inset: .9rem .15rem auto; height: 5.6rem; }
+      .envelope-heart { top: 3.35rem; }
+      .envelope-label { bottom: .05rem; }
+      .footer-note { margin-top: .5rem; font-size: .72rem; }
+      #password-screen { min-height: 100svh; padding: .5rem .75rem; }
+      .password-flower { width: min(30vw, 8.5rem); margin-bottom: 0; }
+      .password-card { padding: 1rem .85rem; border-radius: 1.1rem; }
+      #password-screen h1 { margin: .25rem 0; font-size: clamp(1.75rem, 7vw, 2.25rem); }
+      #password-screen .password-intro { font-size: .85rem; }
+      .password-divider { margin: .65rem auto; font-size: .62rem; }
+      .password-options { gap: .45rem; margin: .6rem auto .3rem; }
+      .password-option { min-height: 2.65rem; border-radius: .7rem; font-size: .88rem; }
+      #password-message { min-height: 1.35rem; margin-top: .3rem; font-size: .78rem; }
+      .choice-screen { padding: 1rem .75rem; }
+      .choice-screen h1 { font-size: clamp(2.35rem, 9vw, 3rem); }
+      .choice-grid { margin-top: .8rem; }
+      .choice-card { min-height: 7rem; gap: .55rem; }
+      .tap-hint { margin-top: 1rem; }
+    }
     @media (min-width: 700px) { #surat-content { padding: 6rem 1.5rem 3rem; } .section { padding: 1.6rem 1.8rem; margin-bottom: 2rem; } .section p { font-size: 1.05rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
