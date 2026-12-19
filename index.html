@@ -49,14 +49,25 @@
     .opening-card { width: min(100%, 34rem); padding: 3.5rem 1.5rem 3rem; animation: arrive 1.2s cubic-bezier(.2,.7,.2,1) both; }
     @keyframes arrive { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
     .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font: 600 .67rem/1.5 Arial, sans-serif; }
-    .envelope-sticker { width: min(70vw, 16rem); height: 12rem; position: relative; display: block; margin: 1.6rem auto 2rem; padding: 0; border: 0; background: transparent; cursor: pointer; filter: drop-shadow(0 1rem 1.25rem #10080c88); animation: envelope-float 3.8s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
-    .envelope-sticker:hover { animation-play-state: paused; transform: translateY(-5px) rotate(-2deg); }
-    .envelope-sticker:active { transform: scale(.96); }
-    .envelope-back { position: absolute; inset: 1.2rem 0 2rem; border: 1px solid #ffd9d488; border-radius: .65rem; background: linear-gradient(145deg,#f7c4c9,#dc8799); }
-    .envelope-front { position: absolute; inset: 1.2rem 0 2rem; border: 1px solid #ffd9d4aa; border-radius: .65rem; background: linear-gradient(145deg,#eaa0ad,#c96d83); clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); }
-    .envelope-flap { position: absolute; inset: 1.2rem 0 auto; height: 7.1rem; border-radius: .65rem .65rem 0 0; background: linear-gradient(150deg,#ffd6d5,#e99eaa); clip-path: polygon(0 0,100% 0,50% 78%); transform-origin: top center; transition: transform .45s ease; }
-    .envelope-sticker:hover .envelope-flap { transform: rotateX(18deg); }
-    .envelope-heart { position: absolute; top: 4.1rem; left: 50%; z-index: 2; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 2px solid #ffe7db; border-radius: 50%; color: #fff2e4; background: #bd526d; font: 1.05rem Arial,sans-serif; transform: translateX(-50%); box-shadow: 0 3px 9px #79344477; }
+    .envelope-sticker { width: min(70vw, 16rem); height: 12rem; position: relative; display: block; margin: 1.6rem auto 2rem; padding: 0; border: 0; background: transparent; cursor: pointer; filter: drop-shadow(0 1.1rem 1rem #10080c77); animation: envelope-float 4.8s ease-in-out infinite; -webkit-tap-highlight-color: transparent; perspective: 700px; transform-style: preserve-3d; }
+    .envelope-sticker:hover { animation-play-state: paused; transform: perspective(700px) translateY(-4px) rotateX(3deg) rotateY(-2deg); }
+    .envelope-sticker:active { transform: perspective(700px) translateY(2px) scale(.98); }
+    .envelope-back { position: absolute; inset: 1.15rem .15rem 2rem; z-index: 0; overflow: hidden; border: 1px solid #ffe4dbaa; border-radius: .45rem; background: linear-gradient(145deg,#fbe0d8,#d98a98); box-shadow: inset 0 1px #fff9, inset 0 -9px 16px #a94e6333; }
+    .envelope-back::before { content: ''; position: absolute; left: 13%; right: 13%; top: -.8rem; height: 5.5rem; border-radius: .2rem; background: linear-gradient(150deg,#fff8e9,#f6d6ca); box-shadow: 0 3px 7px #75404a33; transform: rotate(-2deg); }
+    .envelope-front { position: absolute; inset: 1.15rem .15rem 2rem; z-index: 2; overflow: hidden; border: 1px solid #ffe4d8bb; border-radius: .45rem; background: linear-gradient(32deg, transparent 49.4%, #e89cab 50%) left bottom / 50% 100% no-repeat, linear-gradient(-32deg, transparent 49.4%, #d98495 50%) right bottom / 50% 100% no-repeat, linear-gradient(145deg,#f1b0b5,#d77d91); clip-path: polygon(0 0,50% 57%,100% 0,100% 100%,0 100%); box-shadow: inset 0 1px #fff9, inset 0 -7px 12px #a64d6333; }
+    .envelope-flap { position: absolute; inset: 1.15rem .15rem auto; z-index: 1; height: 7.1rem; border: 1px solid #ffe5d899; border-radius: .45rem .45rem 0 0; background: linear-gradient(155deg,#ffe5d9 0%,#f3b9bd 65%,#df919e 100%); clip-path: polygon(0 0,100% 0,50% 78%); transform-origin: top center; transition: transform .5s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 3px 3px #9a4e5a33); }
+    .envelope-sticker:hover .envelope-flap { transform: rotateX(22deg); }
+    .envelope-heart { position: absolute; top: 4.25rem; left: 50%; z-index: 3; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #ffe9df; border-radius: 50%; color: #fff7ef; background: radial-gradient(circle at 34% 25%,#df8b98,#9f405a 72%); font: 1rem Arial,sans-serif; transform: translateX(-50%); box-shadow: 0 2px 3px #78394b88, inset 0 1px 2px #fff9; }
+    /* Layered paper edges and perspective give the envelope a dimensional finish. */
+    .envelope-sticker { perspective: 900px; filter: drop-shadow(0 1.4rem 1.1rem #10080c99); }
+    .envelope-sticker:hover { transform: perspective(900px) translateY(-5px) rotateX(5deg) rotateY(-3deg); }
+    .envelope-back { transform: translateZ(-8px); border-radius: .55rem; box-shadow: inset 0 2px 4px #fff8, inset 0 -12px 18px #8f3a5155, 0 8px 0 #a85267; }
+    .envelope-back::before { box-shadow: 0 5px 9px #75404a66; }
+    .envelope-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(145deg,transparent 49.5%,#ad536b 50%) left bottom/50% 100% no-repeat, linear-gradient(-145deg,transparent 49.5%,#bd6277 50%) right bottom/50% 100% no-repeat; opacity: .72; }
+    .envelope-front { transform: translateZ(5px); border-radius: .55rem; box-shadow: inset 0 2px 2px #fff9, inset 0 -12px 16px #8f3a5144, 0 7px 0 #9f4e63; }
+    .envelope-flap { z-index: 3; filter: drop-shadow(0 7px 5px #6e2e3d77); backface-visibility: hidden; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    .envelope-sticker:hover .envelope-flap { transform: rotateX(32deg); }
+    .envelope-heart { z-index: 4; transform: translateX(-50%) translateZ(10px); box-shadow: 0 5px 8px #54243388, inset 0 2px 3px #fff9, inset 0 -2px 3px #672b3e88; }
     .envelope-label { position: absolute; left: 0; right: 0; bottom: .3rem; color: var(--gold); font: 700 .85rem Arial,sans-serif; letter-spacing: .15em; text-transform: uppercase; }
     @keyframes envelope-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
     .opening-card h1 { font-family: var(--serif); font-size: clamp(2.1rem, 9vw, 3.55rem); line-height: 1.2; font-weight: 400; margin: 1.1rem 0; }
@@ -74,26 +85,26 @@
     .scroll-hint { position: absolute; bottom: 1.4rem; color: #c7b6a088; font: .65rem Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; animation: hint 2s ease-in-out infinite; }
     @keyframes hint { 50% { transform: translateY(6px); opacity: .55; } }
 
-    #surat-content { display: none; position: relative; z-index: 1; width: min(100%, 48rem); margin: 0 auto; padding: 4.5rem 1.4rem 2rem; }
+    #surat-content { display: none; position: relative; z-index: 1; width: min(100%, 39rem); margin: 0 auto; padding: 4.5rem 1.8rem 2rem; }
     .letter-top { text-align: center; margin: 0 auto 4rem; color: var(--gold); }
     .letter-top span { display: inline-block; width: 4rem; height: 1px; vertical-align: middle; margin: 0 .8rem; background: linear-gradient(90deg, transparent, var(--gold)); }
     .letter-top span:last-child { transform: rotate(180deg); }
-    .section { position: relative; margin: 0 0 4.4rem; padding: 1.1rem 0 1.4rem; border: 0; border-bottom: 1px solid #f5cb8344; border-radius: 0; background: transparent; color: var(--cream); opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+    .section { position: relative; margin: 0 .55rem 1.8rem; padding: clamp(1.05rem, 3.5vw, 1.6rem); border: 1px solid #f5d6b566; border-top: 3px solid #d58b91; border-radius: 1rem; background: linear-gradient(145deg, #fff8ed, #f3e2d2); color: #39252a; box-shadow: 0 12px 30px #10090c44, inset 0 1px #fff; opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
     .section:nth-of-type(even) { transform: translateY(28px); }
-    .section.visible { opacity: 1; transform: none; }
+    .section.visible { opacity: 1; transform: none; box-shadow: 0 16px 36px #10090c55, inset 0 1px #fff; }
     .section::before { content: '\273f'; position: absolute; right: .8rem; top: .35rem; left: auto; color: #c46e7c; font-size: 1.1rem; opacity: .75; }
     .section::before { content: '✦'; position: absolute; left: -1.2rem; top: 1.7rem; color: var(--gold); font-size: .7rem; opacity: .8; }
-    .section p { margin: 0 0 1.15rem; color: #fff3e4; font-size: 1.04rem; }
+    .section p { max-width: 62ch; margin: 0 auto 1rem; color: #44343a; font-size: 1.02rem; line-height: 1.8; }
+    .section::before { content: '\273f'; position: absolute; top: .85rem; right: 1rem; left: auto; color: #bd7180; font-size: 1rem; opacity: .8; }
     .section p:last-child { margin-bottom: 0; }
-    .section .greeting { color: var(--gold); font-family: var(--serif); font-size: clamp(1.55rem, 6vw, 2.15rem); line-height: 1.45; font-style: italic; }
-    .section:first-child { padding-top: 0; }
-    .section:nth-child(3) { margin-left: 1.2rem; }
-    .section:nth-child(4) { margin-right: 1.2rem; }
-    .section:nth-child(5) { margin-left: 1.2rem; }
-    .photo-wrapper { width: min(86%, 28rem); margin: 2rem auto .5rem; position: relative; padding: .55rem .55rem 1.8rem; background: #fffdf7; box-shadow: 0 8px 20px #08050855; transform: rotate(-2deg); }
-    .section:nth-of-type(even) .photo-wrapper { transform: rotate(2deg); }
+    .section .greeting { max-width: none; margin: 0 0 1rem; color: #8e3e50; font-family: var(--serif); font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.4; font-style: italic; }
+    .section:first-child { padding-top: clamp(1.25rem, 5vw, 2rem); }
+    .section:nth-child(3), .section:nth-child(4), .section:nth-child(5) { margin-left: .55rem; margin-right: .55rem; }
+    .photo-wrapper { width: min(100%, 28rem); margin: 1.6rem auto .2rem; position: relative; padding: .5rem .5rem 1.5rem; background: #fffdf7; border: 1px solid #eaded3; box-shadow: 0 6px 16px #39252a22; transform: rotate(-.5deg); }
+    .section:nth-of-type(even) .photo-wrapper { transform: rotate(.5deg); }
     .photo-wrapper::before { content: '\2665'; position: absolute; top: -.55rem; left: calc(50% - .65rem); width: 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; background: #d98691; color: white; font: .75rem Arial,sans-serif; box-shadow: 0 2px 6px #39252a44; z-index: 1; }
     .photo-wrapper img { display: block; position: relative; width: 100%; max-height: 32rem; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.94); }
+    #surat-content > .back-button { margin: 0 0 1.3rem; }
     .closing-line { text-align: center; color: var(--gold); font-family: var(--serif); font-style: italic; font-size: .95rem; padding: 1.5rem 0 4rem; }
     #music-toggle { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 5; display: none; border: 1px solid #d9b77955; color: var(--cream); background: #2b2220eF; border-radius: 999px; padding: .62rem .9rem; cursor: pointer; font: .75rem Arial,sans-serif; box-shadow: 0 6px 24px #0004; backdrop-filter: blur(12px); }
     #music-toggle.visible { display: inline-flex; align-items: center; gap: .45rem; animation: arrive .5s both; }
@@ -101,43 +112,80 @@
     #music-toggle.playing .music-dot { animation: pulse 1s ease-in-out infinite alternate; }
     @keyframes pulse { to { box-shadow: 0 0 0 5px #d9b77925; opacity: .55; } }
     body.opened #opening-screen { display: none; }
-    body.opened #surat-content { display: block; animation: arrive .9s both; }
+    body.opened #surat-content { display: block; }
     [hidden] { display: none !important; }
-    #opening-screen { background: radial-gradient(ellipse at 50% 42%, #dbeaf2 0, #c9dce8 75%); color: #334552; }
+    #opening-screen { background: radial-gradient(ellipse at 50% 12%, #825363 0, transparent 44%), radial-gradient(ellipse at 8% 90%, #7a465555 0, transparent 38%), linear-gradient(145deg,#24171d,#38212a 58%,#21171b); color: var(--cream); }
     .choice-screen { width: min(100%, 35rem); margin: auto; padding: 2.5rem 1rem; }
-    .choice-screen .eyebrow { color: #657c88; }
-    .choice-screen h1 { margin: .4rem 0 .15rem; color: #354854; font: italic 400 clamp(2.7rem, 10vw, 4rem)/1.1 var(--serif); text-shadow: 0 2px #fff8; }
-    .choice-subtitle { margin: 0 0 1.7rem; color: #61747e; font: 600 .68rem Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .choice-screen .eyebrow { color: var(--gold); }
+    .choice-screen h1 { margin: .4rem 0 .15rem; color: var(--cream); font: italic 400 clamp(2.7rem, 10vw, 4rem)/1.1 var(--serif); text-shadow: 0 2px #fff3; }
+    .choice-subtitle { margin: 0 0 1.7rem; color: var(--muted); font: 600 .68rem Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
     .choice-music { width: min(100%, 26rem); min-height: 3.7rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1.5rem auto; padding: .65rem .8rem  .65rem 1rem; border: 1px solid #fff; border-radius: 999px; background: #fff9; box-shadow: 0 4px 14px #47657918; color: #344550; text-align: left; }
     .choice-music p { margin: 0; font: 600 .78rem Arial,sans-serif; }
     .choice-music small { display: block; margin-top: .2rem; color: #6f8089; font: .68rem Arial,sans-serif; }
     .choice-music button { width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: #f2c27f; color: #413a34; cursor: pointer; }
     .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; width: min(100%, 27rem); margin: 1.4rem auto 0; }
-    .choice-card { min-height: 9.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; border: 1px solid #fff8; border-radius: 1.35rem; background: linear-gradient(145deg,#ffdcb1,#f6c78f); color: #3f4145; box-shadow: 0 8px 0 #dcaa7c, 0 14px 28px #4e536022; cursor: pointer; transition: transform .22s, box-shadow .22s; }
-    .choice-card:hover { transform: translateY(-4px); box-shadow: 0 11px 0 #dcaa7c, 0 18px 30px #4e536033; }
-    .choice-card:active { transform: translateY(2px); box-shadow: 0 5px 0 #dcaa7c; }
+    .choice-card { position: relative; min-height: 9.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; overflow: hidden; border: 1px solid #fff; border-radius: 1.05rem; background: repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 4px), linear-gradient(155deg,#ffe5c6,#f3bf8c); color: #3f4145; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 #dfa879, 0 4px 0 #c9916d, 0 10px 22px #4e536022; cursor: pointer; transform-style: preserve-3d; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background .3s; }
+    .choice-card::before { content: ''; position: absolute; inset: .45rem; border: 1px solid #fff8; border-radius: .72rem; pointer-events: none; }
+    .choice-card:hover { transform: perspective(700px) translateY(-4px) rotateX(3deg); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 #dfa879, 0 7px 0 #c9916d, 0 17px 26px #4e536033; }
+    .choice-card:active { transform: perspective(700px) translateY(2px) rotateX(-2deg); box-shadow: inset 0 2px 4px #a9795933, 0 2px 0 #c9916d, 0 5px 12px #4e536022; }
     .choice-card:focus-visible, .back-button:focus-visible { outline: 3px solid #835169; outline-offset: 4px; }
-    .choice-card .choice-icon { font-size: 2rem; line-height: 1; }
-    .choice-card .choice-label { font: 700 .68rem Arial,sans-serif; letter-spacing: .1em; }
-    .tap-hint { margin: 1.7rem 0 0; color: #6f8089; font: .62rem Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-    #letter-gateway { width: min(100%, 35rem); margin: auto; padding: 2.5rem 1rem; animation: arrive .65s both; }
-    .back-button { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1.5rem; padding: .6rem .85rem; border: 1px solid #fff9; border-radius: 999px; background: #ffffff99; color: #354854; font: 600 .75rem Arial,sans-serif; cursor: pointer; }
-    #letter-gateway .eyebrow { color: #657c88; }
-    #letter-gateway h1 { margin: .4rem 0; color: #354854; font: italic 400 clamp(2rem, 8vw, 3rem)/1.2 var(--serif); }
-    #letter-gateway .intro { color: #61747e; }
-    #letter-gateway .footer-note { color: #61747e; }
-    #special-wishes { display: none; position: relative; z-index: 1; width: min(100% - 2rem, 42rem); margin: 0 auto; padding: 2rem 0 4rem; color: var(--cream); }
+    .choice-card .choice-icon { position: relative; z-index: 1; font: 2rem/1 Georgia,serif; color: #5279a9; text-shadow: 0 1px #fff, 0 3px 0 #405f8c88, 0 5px 10px #4e536033; transform: translateZ(12px); }
+    .choice-card:nth-child(2) .choice-icon { color: #c68d2f; text-shadow: 0 1px #fff, 0 3px 0 #a66d1b88, 0 5px 10px #4e536033; }
+    .choice-card .choice-label { position: relative; z-index: 1; font: 700 .68rem Arial,sans-serif; letter-spacing: .1em; transform: translateZ(7px); }
+    .tap-hint { margin: 1.7rem 0 0; color: var(--muted); font: .62rem Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    #letter-gateway { width: min(100%, 35rem); margin: auto; padding: 2.5rem 1rem; }
+    #password-screen { width: min(100%, 35rem); min-height: 100svh; margin: auto; padding: 2rem 1rem; display: grid; align-content: center; text-align: center; color: var(--cream); }
+    .password-flower { display: block; width: min(62vw, 13rem); height: auto; margin: 0 auto .35rem; overflow: visible; filter: drop-shadow(0 10px 18px #10080c77); animation: flower-sway 4s ease-in-out infinite; }
+    @keyframes flower-sway { 50% { transform: translateY(-5px) rotate(2deg); } }
+    .password-card { position: relative; width: min(100%, 31rem); margin: auto; padding: clamp(1.7rem, 6vw, 2.8rem) clamp(1rem, 5vw, 2rem); border: 1px solid #f5cb8355; border-radius: 1.6rem; background: linear-gradient(145deg,#fffaf00c,#f5cb8308); box-shadow: 0 24px 70px #10080c66, inset 0 1px #fff2; backdrop-filter: blur(10px); }
+    .password-card::before { content: '✦'; position: absolute; top: .8rem; right: 1rem; color: var(--gold); opacity: .8; }
+    #password-screen .eyebrow { color: var(--gold); }
+    #password-screen h1 { margin: .65rem 0 .5rem; color: var(--cream); font: italic 400 clamp(2rem, 8vw, 3rem)/1.2 var(--serif); }
+    #password-screen .password-intro { max-width: 23rem; margin: 0 auto; color: var(--muted); font-size: .95rem; }
+    .password-divider { display: flex; align-items: center; gap: .75rem; width: min(100%, 19rem); margin: 1.35rem auto; color: var(--gold); font: .7rem Arial,sans-serif; letter-spacing: .12em; }
+    .password-divider::before, .password-divider::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg,transparent,#f5cb8366); }
+    .password-divider::after { transform: rotate(180deg); }
+    .password-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; width: min(100%, 25rem); margin: 1.2rem auto .6rem; }
+    .password-option { min-height: 3.5rem; border: 1px solid #f5cb8355; border-radius: .85rem; background: linear-gradient(145deg,#fff9ed,#f4dfd2); color: #60404a; box-shadow: 0 5px 14px #10080c33, inset 0 1px #fff; font: 700 1rem Arial,sans-serif; letter-spacing: .1em; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .password-option:hover { transform: translateY(-3px); box-shadow: 0 9px 20px #10080c55, inset 0 1px #fff; background: linear-gradient(145deg,#fffdf7,#f8e7d9); }
+    .password-option:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    #password-message { min-height: 1.7rem; margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
+    #password-error { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1.25rem; background: #120b0bcc; backdrop-filter: blur(5px); animation: error-backdrop .2s ease both; }
+    #password-error[hidden] { display: none; }
+    .password-error-card { width: min(100%, 27rem); padding: 1.7rem 1.4rem 1.4rem; border: 2px solid #fff3; border-radius: 1.2rem; background: linear-gradient(145deg,#54271f,#351713); color: #fff8ef; text-align: center; box-shadow: 0 18px 55px #0008; animation: error-pop .32s cubic-bezier(.2,.8,.2,1) both; }
+    .password-error-icon { margin: 0 0 .35rem; font: 4rem/1 Arial,sans-serif; }
+    .password-error-card h2 { margin: .4rem 0 1.1rem; font: 400 clamp(1.5rem, 6vw, 2rem)/1.2 var(--serif); }
+    .password-error-card button { padding: .45rem 1.5rem; border: 0; border-radius: 999px; background: #fff8ef; color: #4b241e; font: 1rem var(--serif); cursor: pointer; }
+    .password-error-card button:focus-visible { outline: 3px solid #f5cb83; outline-offset: 4px; }
+    @keyframes error-backdrop { from { opacity: 0; } }
+    @keyframes error-pop { from { opacity: 0; transform: scale(.86) translateY(12px); } to { opacity: 1; transform: none; } }
+    .password-option.wrong { animation: password-shake .42s ease; border-color: #d98791; background: #ffe4e5; color: #9e4357; }
+    .password-option.correct { animation: password-correct .65s ease both; border-color: #92b89c; background: #e3f4e6; color: #386a49; }
+    #password-screen.success { animation: password-success .7s ease both; }
+    @keyframes password-shake { 15%, 45%, 75% { transform: translateX(-7px); } 30%, 60%, 90% { transform: translateX(7px); } }
+    @keyframes password-correct { 45% { transform: scale(1.1); box-shadow: 0 0 0 8px #92b89c33; } 100% { transform: scale(1); } }
+    @keyframes password-success { to { opacity: 0; transform: scale(1.04); filter: blur(5px); } }
+    .back-button { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1.5rem; padding: .6rem .85rem; border: 1px solid #f5cb8377; border-radius: 999px; background: #fff4e8; color: #49313a; font: 600 .75rem Arial,sans-serif; cursor: pointer; }
+    #letter-gateway .eyebrow { color: var(--gold); }
+    #letter-gateway h1 { margin: .4rem 0; color: var(--cream); font: italic 400 clamp(2rem, 8vw, 3rem)/1.2 var(--serif); }
+    #letter-gateway .intro { color: var(--muted); }
+    #letter-gateway .footer-note { color: #f0d7ca; }
+    #special-wishes { display: none; position: relative; z-index: 1; width: min(100% - 4rem, 33rem); margin: 0 auto; padding: 2rem 0 4rem; color: var(--cream); }
     body.wishes-opened #opening-screen, body.wishes-opened #surat-content { display: none; }
-    body.wishes-opened #special-wishes { display: block; animation: arrive .7s both; }
-    .wishes-card { position: relative; padding: clamp(1.4rem, 6vw, 2.5rem); border: 1px solid #f6d3b177; border-radius: 1.5rem; background: linear-gradient(145deg,#fff6e9,#f4dfd1); color: #39252a; box-shadow: 0 18px 50px #0b060966; }
+    body.wishes-opened #special-wishes { display: block; }
+    .wishes-card { position: relative; padding: clamp(1.05rem, 3.5vw, 1.6rem); border: 1px solid #f6d3b177; border-radius: 1.5rem; background: linear-gradient(145deg,#fff6e9,#f4dfd1); color: #39252a; box-shadow: 0 18px 50px #0b060966; }
     .wishes-card h2 { margin: .5rem 0 1.4rem; color: #8e3e50; font: italic 400 clamp(1.8rem, 7vw, 2.5rem)/1.2 var(--serif); }
     .wishes-card p { color: #39252a; font-size: 1.02rem; }
     .wish-list { list-style: none; margin: 1.5rem 0; padding: 0; }
     .wish-list li { position: relative; margin: .9rem 0; padding-left: 2rem; color: #49353a; }
     .wish-list li::before { content: '\2726'; position: absolute; left: .25rem; color: #bf7181; }
     .wishes-end { text-align: center; margin-top: 1.8rem; color: #8e3e50; font: italic 1.05rem var(--serif); }
+    .page-transition { transition: opacity .3s ease, transform .3s ease, filter .3s ease; will-change: opacity, transform; }
+    .page-leaving { opacity: 0 !important; transform: translateY(12px) scale(.99) !important; filter: blur(2px); pointer-events: none; }
+    .page-entering { animation: page-enter .62s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes page-enter { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
     @media (max-width: 370px) { .choice-screen { padding-inline: .3rem; } .choice-grid { gap: .55rem; } .choice-card { min-height: 8.5rem; border-radius: 1rem; } }
-    @media (min-width: 700px) { #surat-content { padding: 6rem 2.2rem 3rem; } .section { padding: 1.2rem 0 2rem; margin-bottom: 5rem; } .section p { font-size: 1.1rem; } .section:nth-child(3) { margin-left: 3rem; } .section:nth-child(4) { margin-right: 3rem; } .section:nth-child(5) { margin-left: 3rem; } }
+    @media (min-width: 700px) { #surat-content { padding: 6rem 1.5rem 3rem; } .section { padding: 1.6rem 1.8rem; margin-bottom: 2rem; } .section p { font-size: 1.05rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
 </head>
@@ -146,22 +194,49 @@
   <div class="floating-hearts" aria-hidden="true"><span class="heart">&#9829;</span><span class="heart">&#9825;</span><span class="heart">&#9829;</span><span class="heart">&#9825;</span><span class="heart">&#9829;</span></div>
   <main>
     <section id="opening-screen" aria-label="Pilihan ucapan ulang tahun">
+      <div id="password-screen">
+        <svg class="password-flower" viewBox="0 0 240 190" role="img" aria-label="Buket mawar merah muda yang rimbun">
+          <defs><radialGradient id="rose-pink"><stop stop-color="#ffe2c7"/><stop offset=".42" stop-color="#f19aab"/><stop offset="1" stop-color="#b94768"/></radialGradient><radialGradient id="rose-deep"><stop stop-color="#ffe8ce"/><stop offset=".4" stop-color="#df718c"/><stop offset="1" stop-color="#8e294d"/></radialGradient></defs>
+          <path d="M120 91 C116 119 96 146 77 171 M121 87 C127 120 142 147 160 171 M119 98 C114 126 119 150 119 173 M99 105 C91 128 86 148 86 168 M143 106 C151 128 153 150 151 168" fill="none" stroke="#71865e" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#8da274" stroke="#c2c69a" stroke-width="1.5"><path d="M99 127 C77 105 63 112 72 130 C82 139 94 134 104 131Z"/><path d="M137 133 C157 109 174 116 164 135 C154 143 144 139 135 137Z"/><path d="M86 151 C66 136 53 145 64 160 C74 166 83 159 91 156Z"/><path d="M153 151 C173 136 187 145 176 160 C166 166 157 159 149 156Z"/><path d="M113 145 C96 128 86 137 96 151 C103 157 111 151 116 149Z"/></g>
+          <g transform="translate(72 53) scale(1.08)"><circle r="22" fill="url(#rose-pink)"/><g fill="#dc718d"><ellipse cy="-15" rx="11" ry="17"/><ellipse cy="15" rx="11" ry="17"/><ellipse cx="-15" rx="17" ry="11"/><ellipse cx="15" rx="17" ry="11"/><ellipse cx="-11" cy="-11" rx="11" ry="16" transform="rotate(-45 -11 -11)"/><ellipse cx="11" cy="-11" rx="11" ry="16" transform="rotate(45 11 -11)"/><ellipse cx="-11" cy="11" rx="11" ry="16" transform="rotate(45 -11 11)"/><ellipse cx="11" cy="11" rx="11" ry="16" transform="rotate(-45 11 11)"/></g><circle r="8" fill="#f8cf82"/><circle r="3" fill="#a84762"/></g>
+          <g transform="translate(120 35) scale(1.16)"><circle r="22" fill="url(#rose-deep)"/><g fill="#ce5b7b"><ellipse cy="-15" rx="11" ry="17"/><ellipse cy="15" rx="11" ry="17"/><ellipse cx="-15" rx="17" ry="11"/><ellipse cx="15" rx="17" ry="11"/><ellipse cx="-11" cy="-11" rx="11" ry="16" transform="rotate(-45 -11 -11)"/><ellipse cx="11" cy="-11" rx="11" ry="16" transform="rotate(45 11 -11)"/><ellipse cx="-11" cy="11" rx="11" ry="16" transform="rotate(45 -11 11)"/><ellipse cx="11" cy="11" rx="11" ry="16" transform="rotate(-45 11 11)"/></g><circle r="8" fill="#f9d78f"/><circle r="3" fill="#a74360"/></g>
+          <g transform="translate(168 55) scale(1.05)"><circle r="22" fill="url(#rose-pink)"/><g fill="#ea91a3"><ellipse cy="-15" rx="11" ry="17"/><ellipse cy="15" rx="11" ry="17"/><ellipse cx="-15" rx="17" ry="11"/><ellipse cx="15" rx="17" ry="11"/><ellipse cx="-11" cy="-11" rx="11" ry="16" transform="rotate(-45 -11 -11)"/><ellipse cx="11" cy="-11" rx="11" ry="16" transform="rotate(45 11 -11)"/><ellipse cx="-11" cy="11" rx="11" ry="16" transform="rotate(45 -11 11)"/><ellipse cx="11" cy="11" rx="11" ry="16" transform="rotate(-45 11 11)"/></g><circle r="8" fill="#f8cf82"/><circle r="3" fill="#a84762"/></g>
+          <g fill="#f5c2a1"><circle cx="48" cy="81" r="5"/><circle cx="193" cy="87" r="4"/><circle cx="97" cy="19" r="4"/><circle cx="144" cy="91" r="4"/><circle cx="52" cy="39" r="3"/></g>
+          <path d="M52 137 Q119 165 188 137 L174 179 Q119 194 66 178Z" fill="#a84360" stroke="#f2b8a8" stroke-width="3"/><path d="M57 143 Q119 168 184 143" fill="none" stroke="#f7d6aa" stroke-width="3"/><path d="M117 170 C98 181 98 191 114 188 L123 179 C140 194 150 185 133 174Z" fill="#df8691" stroke="#f3c6ab" stroke-width="2"/>
+        </svg>
+        <div class="password-card"> 
+        <p class="eyebrow">&#10084; SEBUAH KEJUTAN KECIL &#10084;</p>
+        <h1>Sebelum membuka...</h1>
+        <p class="password-intro">Pilih tanggal yang menyimpan cerita kita.</p>
+        <div class="password-divider">SATU KENANGAN ISTIMEWA</div>
+        <div class="password-options" aria-label="Pilihan tanggal">
+          <button class="password-option" type="button" data-password="141221">14 · 12 · 21</button>
+          <button class="password-option" type="button" data-password="141222">14 · 12 · 22</button>
+          <button class="password-option" type="button" data-password="141223">14 · 12 · 23</button>
+          <button class="password-option" type="button" data-password="141212">14 · 12 · 12</button>
+          <button class="password-option" type="button" data-password="142122">14 · 21 · 22</button>
+          <button class="password-option" type="button" data-password="140222">14 · 02 · 22</button>
+        </div>
+        <p id="password-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
       <div class="choice-screen" id="choice-screen" hidden>
         <p class="eyebrow">SEBUAH HADIAH KECIL UNTUKMU</p>
         <h1>It's Your Day!</h1>
         <p class="choice-subtitle">A SPECIAL GIFT FOR YOU <span aria-hidden="true">&#9829;</span></p>
-        <div class="choice-music" aria-label="Musik pilihan">
+        <!-- <div class="choice-music" aria-label="Musik pilihan">
           <p>Musik untuk menemani<small>Sentuh tombol musik di atas untuk memutar</small></p>
           <span aria-hidden="true">&#9835; &#9834;</span>
-        </div>
+        </div> -->
         <div class="choice-grid">
-          <button class="choice-card" id="choose-letter" type="button"><span class="choice-icon" aria-hidden="true">&#128140;</span><span class="choice-label">BIRTHDAY LETTER</span></button>
-          <button class="choice-card" id="choose-wishes" type="button"><span class="choice-icon" aria-hidden="true">&#11088;</span><span class="choice-label">SPECIAL WISHES</span></button>
+          <button class="choice-card" id="choose-letter" type="button"><span class="choice-icon" aria-hidden="true">&#9813;</span><span class="choice-label">BIRTHDAY LETTER</span></button>
+          <button class="choice-card" id="choose-wishes" type="button"><span class="choice-icon" aria-hidden="true">&#9733;</span><span class="choice-label">SPECIAL WISHES</span></button>
         </div>
         <p class="tap-hint">Pilih kartu untuk membuka</p>
         <button class="back-button" id="back-to-envelope" type="button"><span aria-hidden="true">&#8592;</span> Kembali ke amplop</button>
       </div>
-      <div id="letter-gateway">
+      <div id="letter-gateway" hidden>
         <div class="birthday-decor" aria-hidden="true"><span>&#127874;</span><span>&#127880;</span><span>&#127881;</span><span>&#10024;</span></div>
         <div class="opening-card">
           <p class="eyebrow">untuk seseorang yang pernah menjadi rumah</p>
@@ -177,9 +252,10 @@
     </section>
 
     <article id="surat-content" aria-label="Surat ulang tahun">
+      <button class="back-button" id="back-from-letter" type="button"><span aria-hidden="true">&#8592;</span> Kembali ke pilihan</button>
       <div class="letter-top" aria-hidden="true"><span></span> dengan tulus <span></span></div>
       <section class="section" id="pembuka">
-        <p class="greeting">Selamat ulang tahun, Analitja Sikha Maharani.</p>
+        <p class="greeting">Selamat ulang tahun, Analitja Sikha Maharani JDR</p>
         <p>Aku tahu hari ini bukan tentang aku. Tapi izinkan aku, sekali saja, untuk bicara tanpa kamu harus menjawab apa pun.</p>
       </section>
       <section class="section" id="kenangan">
@@ -209,8 +285,10 @@
       <section class="section" id="penutup">
         <p>Kamu layak bahagia. Tanpa aku. Tanpa bayang-bayang luka yang aku bawa.</p>
         <p>Terima kasih untuk setiap kesempatan yang pernah kamu beri. Terima kasih untuk cinta yang tidak pernah setengah-setengah, bahkan ketika aku tidak bisa membalasnya dengan utuh.</p>
-        <p>Selamat ulang tahun.</p>
         <p>Semoga tahun ini membawa kamu pada hal-hal baik yang kamu pantas dapatkan.</p>
+        <p>Ada bagian dari diriku yang masih bertanya-tanya seperti apa cerita kita jika dulu aku menjagamu dengan lebih baik. Tapi aku tahu, aku pernah menyia-nyiakan seseorang sebaik dirimu, dan aku tak ingin menjadikan penyesalanku sebagai beban untukmu.</p>
+        <p>Jadi hari ini, aku hanya ingin mendoakan kebahagiaanmu—dengan tulus, dari jauh. Terima kasih karena pernah menjadi bagian yang begitu berarti dalam hidupku.</p>
+        <p>Selamat ulang tahun ❤️</p>
         <figure class="photo-wrapper"><img src="sayang2.jpeg" alt="Senyum yang akan selalu dikenang dengan hangat" loading="lazy"></figure>
       </section>
       <p class="closing-line">— dari seseorang yang pernah mencintaimu dengan cara yang salah.</p>
@@ -230,12 +308,20 @@
           <li>Semoga tahun ini membawa kesehatan, ketenangan, kejutan manis, dan cerita baru yang membahagiakan.</li>
         </ul>
         <p class="wishes-end">Selamat ulang tahun. Semoga hari-hari mu terasa hangat dan penuh warna. &#127882; &#127799;</p>
+          <figure class="photo-wrapper"><img src="sayang3.jpeg" alt="Kenangan manis di hari ulang tahun" loading="lazy"></figure>
       </div>
     </article>
   </main>
 
   <button id="music-toggle" type="button" aria-label="Putar musik" aria-pressed="false"><span class="music-dot" aria-hidden="true"></span><span id="music-label">Musik jeda</span></button>
-  <audio id="bg-music" loop preload="none"><source src="lagu.mp3" type="audio/mpeg"></audio>
+  <div id="password-error" role="alertdialog" aria-modal="true" aria-labelledby="password-error-title" hidden>
+    <div class="password-error-card">
+      <p class="password-error-icon" aria-hidden="true">☹</p>
+      <h2 id="password-error-title">Kata kunci salah!</h2>
+      <button id="password-error-back" type="button">Kembali</button>
+    </div>
+  </div>
+  <audio id="bg-music" loop preload="none"><source src="about you.mpeg" type="audio/mpeg"></audio>
   <script>
     (() => {
       const openButton = document.getElementById('btn-buka');
@@ -245,10 +331,34 @@
       const sections = document.querySelectorAll('.section');
       const choiceScreen = document.getElementById('choice-screen');
       const letterGateway = document.getElementById('letter-gateway');
+      const openingScreen = document.getElementById('opening-screen');
+      const suratContent = document.getElementById('surat-content');
+      const specialWishes = document.getElementById('special-wishes');
+      const passwordScreen = document.getElementById('password-screen');
+      const passwordMessage = document.getElementById('password-message');
+      const passwordError = document.getElementById('password-error');
+      const passwordErrorBack = document.getElementById('password-error-back');
+      let isTransitioning = false;
 
       function startMusic() {
         music.volume = 0.35;
         music.play().then(updateMusicButton).catch(updateMusicButton);
+      }
+
+      async function transitionView(from, to, changeState) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        from.classList.add('page-transition', 'page-leaving');
+        await new Promise(resolve => setTimeout(resolve, 300));
+        changeState();
+        from.classList.remove('page-leaving');
+        to.classList.add('page-entering');
+        to.classList.add('page-transition');
+        window.scrollTo(0, 0);
+        await new Promise(resolve => setTimeout(resolve, 650));
+        from.classList.remove('page-transition');
+        to.classList.remove('page-entering', 'page-transition');
+        isTransitioning = false;
       }
 
       function reveal(section) { section.classList.add('visible'); }
@@ -270,26 +380,60 @@
       musicButton.classList.add('visible');
       updateMusicButton();
 
+      document.querySelectorAll('.password-option').forEach(option => {
+        option.addEventListener('click', () => {
+          if (passwordScreen.classList.contains('success')) return;
+          if (option.dataset.password === '141222') {
+            option.classList.add('correct');
+            passwordScreen.classList.add('success');
+            startMusic();
+            window.setTimeout(() => {
+              passwordScreen.hidden = true;
+              letterGateway.hidden = false;
+              letterGateway.classList.add('page-entering');
+              window.setTimeout(() => letterGateway.classList.remove('page-entering'), 650);
+            }, 650);
+          } else {
+            option.classList.remove('wrong');
+            void option.offsetWidth;
+            option.classList.add('wrong');
+            passwordMessage.textContent = 'Belum tepat. Coba pilih tanggal yang lain.';
+            passwordError.hidden = false;
+            passwordErrorBack.focus();
+            option.addEventListener('animationend', () => option.classList.remove('wrong'), { once: true });
+          }
+        });
+      });
+      passwordErrorBack.addEventListener('click', () => {
+        passwordError.hidden = true;
+      });
+
       document.getElementById('choose-letter').addEventListener('click', () => {
-        document.body.classList.add('opened');
         startMusic();
+        transitionView(openingScreen, suratContent, () => document.body.classList.add('opened'));
       });
       document.getElementById('choose-wishes').addEventListener('click', () => {
-        document.body.classList.add('wishes-opened');
         startMusic();
+        transitionView(openingScreen, specialWishes, () => document.body.classList.add('wishes-opened'));
       });
       document.getElementById('back-to-envelope').addEventListener('click', () => {
-        choiceScreen.hidden = true;
-        letterGateway.hidden = false;
+        transitionView(choiceScreen, letterGateway, () => {
+          choiceScreen.hidden = true;
+          letterGateway.hidden = false;
+        });
       });
       document.getElementById('back-from-wishes').addEventListener('click', () => {
-        document.body.classList.remove('wishes-opened');
+        transitionView(specialWishes, openingScreen, () => document.body.classList.remove('wishes-opened'));
+      });
+      document.getElementById('back-from-letter').addEventListener('click', () => {
+        transitionView(suratContent, openingScreen, () => document.body.classList.remove('opened'));
       });
 
       openButton.addEventListener('click', () => {
-        letterGateway.hidden = true;
-        choiceScreen.hidden = false;
-        startMusic();
+        transitionView(letterGateway, choiceScreen, () => {
+          letterGateway.hidden = true;
+          choiceScreen.hidden = false;
+        });
       });
       musicButton.addEventListener('click', () => {
         if (music.paused) music.play().then(updateMusicButton).catch(updateMusicButton);
