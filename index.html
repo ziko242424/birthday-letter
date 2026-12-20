@@ -181,6 +181,27 @@
     .wish-list li { position: relative; margin: .9rem 0; padding-left: 2rem; color: #49353a; }
     .wish-list li::before { content: '\2726'; position: absolute; left: .25rem; color: #bf7181; }
     .wishes-end { text-align: center; margin-top: 1.8rem; color: #8e3e50; font: italic 1.05rem var(--serif); }
+    .birthday-cake { position: relative; width: min(100%, 19rem); margin: 1.5rem auto 1.8rem; padding: 1.2rem 1rem 1.1rem; border: 1px solid #e8c8ab; border-radius: 1.2rem; background: linear-gradient(145deg,#fffaf1,#f8e8d8); text-align: center; box-shadow: 0 9px 22px #39252a18, inset 0 1px #fff; }
+    .cake-art { position: relative; width: 12rem; height: 8rem; margin: 0 auto .5rem; }
+    .cake-plate { position: absolute; left: 3%; right: 3%; bottom: .45rem; height: 1rem; border-radius: 50%; background: linear-gradient(#fff,#dfbca5); box-shadow: 0 4px 8px #39252a22; }
+    .cake-body { position: absolute; left: 15%; right: 15%; bottom: 1rem; height: 4.3rem; overflow: hidden; border: 2px solid #d88b91; border-radius: .65rem .65rem .9rem .9rem; background: repeating-linear-gradient(0deg,#efb6a9 0 .9rem,#fff0d8 .9rem 1.35rem); box-shadow: inset 0 4px #fff8; }
+    .cake-icing { position: absolute; top: 1.55rem; left: 12%; right: 12%; height: 1rem; border-radius: 50% 50% .35rem .35rem; background: #fff2dc; box-shadow: 0 3px #d98c98; }
+    .cake-icing::before { content: ''; position: absolute; inset: .55rem .2rem auto; height: 1rem; background: radial-gradient(ellipse at 10% 0,#fff2dc 0 46%,transparent 50%) 0 0/2rem 1rem repeat-x; }
+    .cake-candle { position: absolute; z-index: 2; left: calc(50% - .23rem); top: .15rem; width: .46rem; height: 2.15rem; border: 1px solid #f1c77c; border-radius: .2rem; background: repeating-linear-gradient(135deg,#fff8e8 0 .35rem,#db8291 .35rem .55rem); }
+    .cake-flame { position: absolute; left: 50%; top: -.85rem; width: .65rem; height: .9rem; border-radius: 70% 30% 65% 35%; background: radial-gradient(ellipse at 55% 72%,#fff4ae 0 25%,#ffad49 50%,#f27655 78%); box-shadow: 0 0 14px #ffb747aa; transform: translateX(-50%) rotate(8deg); animation: flame-flicker .55s ease-in-out infinite alternate; }
+    @keyframes flame-flicker { to { transform: translateX(-50%) rotate(-8deg) scale(.88); } }
+    .birthday-cake.blown .cake-flame { opacity: 0; transform: translate(-50%,.5rem) scale(.2); transition: opacity .25s, transform .25s; animation: none; }
+    .cake-smoke { position: absolute; left: 50%; top: -.75rem; color: #a89590; font: 1rem Arial,sans-serif; opacity: 0; transform: translateX(-50%); }
+    .birthday-cake.blown .cake-smoke { animation: smoke-rise 1s ease-out both; }
+    @keyframes smoke-rise { 20% { opacity: .7; } to { opacity: 0; transform: translate(-50%,-1.5rem); } }
+    .cake-button { padding: .65rem 1.1rem; border: 0; border-radius: 999px; background: linear-gradient(135deg,#a94e63,#d9828e); color: #fffaf4; box-shadow: 0 5px 12px #71324633; font: 600 .9rem Arial,sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .cake-button:hover { transform: translateY(-2px); box-shadow: 0 8px 16px #71324644; }
+    .cake-button:focus-visible { outline: 3px solid #bf7181; outline-offset: 3px; }
+    .cake-message { min-height: 1.5rem; margin: .7rem 0 0 !important; color: #8e3e50 !important; font-size: .9rem !important; }
+    .confetti-layer { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
+    .confetti-piece { position: absolute; top: -1.5rem; left: var(--x); width: var(--size); height: calc(var(--size) * 1.55); border-radius: 2px; background: var(--color); opacity: 0; animation: confetti-fall var(--duration) cubic-bezier(.2,.65,.6,1) var(--delay) forwards; }
+    @keyframes confetti-fall { 8% { opacity: 1; } to { opacity: 0; transform: translate3d(var(--drift),105vh,0) rotate(720deg); } }
+    @media (prefers-reduced-motion: reduce) { .cake-flame { animation: none; } }
     .page-transition { transition: opacity .3s ease, transform .3s ease, filter .3s ease; will-change: opacity, transform; }
     .page-leaving { opacity: 0 !important; transform: translateY(12px) scale(.99) !important; filter: blur(2px); pointer-events: none; }
     .page-entering { animation: page-enter .62s cubic-bezier(.2,.7,.2,1) both; }
@@ -329,6 +350,11 @@
         <p class="eyebrow">&#127873; HARI YANG PANTAS DIRAYAKAN &#127874;</p>
         <h2>Untuk hari-hari baik yang menantimu</h2>
         <p>Di hari ulang tahunmu, aku berharap hidup menyambutmu dengan banyak hal yang lembut dan baik.</p>
+        <div class="birthday-cake" id="birthday-cake">
+          <div class="cake-art" aria-hidden="true"><span class="cake-candle"><i class="cake-flame"></i><i class="cake-smoke">&#8764;</i></span><span class="cake-icing"></span><span class="cake-body"></span><span class="cake-plate"></span></div>
+          <button class="cake-button" id="blow-candle" type="button">Tiup lilinnya &#10024;</button>
+          <p class="cake-message" id="cake-message" role="status" aria-live="polite">Tutup mata, buat permohonan kecil, lalu tiup lilinnya.</p>
+        </div>
         <ul class="wish-list">
           <li>Semoga kamu selalu dikelilingi orang-orang yang menyayangimu dengan tulus.</li>
           <li>Semoga ada banyak alasan kecil untuk tertawa, bahkan di hari yang biasa saja.</li>
@@ -339,6 +365,7 @@
         <p class="wishes-end">Selamat ulang tahun. Semoga hari-hari mu terasa hangat dan penuh warna. &#127882; &#127799;</p>
           <figure class="photo-wrapper"><img src="sayang3.jpeg" alt="Kenangan manis di hari ulang tahun" loading="lazy"></figure>
       </div>
+      <p class="closing-line">— love from z</p>
     </article>
   </main>
 
@@ -367,6 +394,9 @@
       const passwordMessage = document.getElementById('password-message');
       const passwordError = document.getElementById('password-error');
       const passwordErrorBack = document.getElementById('password-error-back');
+      const birthdayCake = document.getElementById('birthday-cake');
+      const blowCandleButton = document.getElementById('blow-candle');
+      const cakeMessage = document.getElementById('cake-message');
       let isTransitioning = false;
 
       function startMusic() {
@@ -470,6 +500,31 @@
       });
       music.addEventListener('play', updateMusicButton);
       music.addEventListener('pause', updateMusicButton);
+
+      blowCandleButton.addEventListener('click', () => {
+        if (birthdayCake.classList.contains('blown')) return;
+        birthdayCake.classList.add('blown');
+        blowCandleButton.disabled = true;
+        blowCandleButton.textContent = 'Permohonannya sudah terkirim ✨';
+        cakeMessage.textContent = 'Semoga permohonanmu menemukan jalannya. Selamat ulang tahun!';
+        const layer = document.createElement('div');
+        layer.className = 'confetti-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        const colors = ['#e98798', '#f4c66e', '#9fbd91', '#a88ac5', '#fff1dc'];
+        for (let i = 0; i < 64; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.style.setProperty('--x', `${Math.random() * 100}vw`);
+          piece.style.setProperty('--size', `${5 + Math.random() * 7}px`);
+          piece.style.setProperty('--color', colors[i % colors.length]);
+          piece.style.setProperty('--duration', `${2.2 + Math.random() * 1.8}s`);
+          piece.style.setProperty('--delay', `${Math.random() * .7}s`);
+          piece.style.setProperty('--drift', `${-90 + Math.random() * 180}px`);
+          layer.appendChild(piece);
+        }
+        document.body.appendChild(layer);
+        window.setTimeout(() => layer.remove(), 5000);
+      });
     })();
   </script>
 </body>
