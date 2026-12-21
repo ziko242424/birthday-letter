@@ -182,23 +182,26 @@
     .wish-list li { position: relative; margin: .9rem 0; padding-left: 2rem; color: #49353a; }
     .wish-list li::before { content: '\2726'; position: absolute; left: .25rem; color: #bf7181; }
     .wishes-end { text-align: center; margin-top: 1.8rem; color: #8e3e50; font: italic 1.05rem var(--serif); }
-    .birthday-cake { position: relative; width: min(100%, 19rem); margin: 1.5rem auto 1.8rem; padding: 1.2rem 1rem 1.1rem; border: 1px solid #e8c8ab; border-radius: 1.2rem; background: linear-gradient(145deg,#fffaf1,#f8e8d8); text-align: center; box-shadow: 0 9px 22px #39252a18, inset 0 1px #fff; }
-    .cake-art { position: relative; width: 12rem; height: 8rem; margin: 0 auto .5rem; }
-    .cake-plate { position: absolute; left: 3%; right: 3%; bottom: .45rem; height: 1rem; border-radius: 50%; background: linear-gradient(#fff,#dfbca5); box-shadow: 0 4px 8px #39252a22; }
-    .cake-body { position: absolute; left: 15%; right: 15%; bottom: 1rem; height: 4.3rem; overflow: hidden; border: 2px solid #d88b91; border-radius: .65rem .65rem .9rem .9rem; background: repeating-linear-gradient(0deg,#efb6a9 0 .9rem,#fff0d8 .9rem 1.35rem); box-shadow: inset 0 4px #fff8; }
-    .cake-icing { position: absolute; top: 1.55rem; left: 12%; right: 12%; height: 1rem; border-radius: 50% 50% .35rem .35rem; background: #fff2dc; box-shadow: 0 3px #d98c98; }
-    .cake-icing::before { content: ''; position: absolute; inset: .55rem .2rem auto; height: 1rem; background: radial-gradient(ellipse at 10% 0,#fff2dc 0 46%,transparent 50%) 0 0/2rem 1rem repeat-x; }
-    .cake-candle { position: absolute; z-index: 2; left: calc(50% - .23rem); top: .15rem; width: .46rem; height: 2.15rem; border: 1px solid #f1c77c; border-radius: .2rem; background: repeating-linear-gradient(135deg,#fff8e8 0 .35rem,#db8291 .35rem .55rem); }
-    .cake-flame { position: absolute; left: 50%; top: -.85rem; width: .65rem; height: .9rem; border-radius: 70% 30% 65% 35%; background: radial-gradient(ellipse at 55% 72%,#fff4ae 0 25%,#ffad49 50%,#f27655 78%); box-shadow: 0 0 14px #ffb747aa; transform: translateX(-50%) rotate(8deg); animation: flame-flicker .55s ease-in-out infinite alternate; }
+    .birthday-cake { position: relative; width: min(100%, 23rem); margin: 1.5rem auto 1.8rem; padding: 1rem .75rem 1.1rem; border: 1px solid #d5ad7b88; border-radius: 1.2rem; background: linear-gradient(145deg,#2a1d23,#100e12); color: #fff5e8; text-align: center; box-shadow: 0 12px 30px #39252a33, inset 0 1px #fff2; }
+    .cake-art { position: relative; width: min(100%, 17rem); aspect-ratio: 10 / 13; margin: 0 auto .55rem; overflow: hidden; border: 1px solid #e5c28e44; border-radius: .8rem; background: #050505; box-shadow: 0 8px 24px #0008, inset 0 0 30px #c27d3c11; }
+    #cake-ascii { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .cake-flame { position: absolute; z-index: 2; left: 50%; top: 19.5%; width: .8rem; height: 1.35rem; border-radius: 70% 30% 65% 35%; opacity: 0; background: radial-gradient(ellipse at 55% 72%,#fff4ae 0 25%,#ffad49 50%,#f27655 78%); box-shadow: 0 0 16px #ffb747aa, 0 0 34px #ff9b3e66; transform: translateX(-50%) rotate(8deg); animation: flame-flicker .55s ease-in-out infinite alternate; transition: opacity .25s, transform .25s; pointer-events: none; }
+    .birthday-cake.ready:not(.blown) .cake-flame { opacity: 1; }
     @keyframes flame-flicker { to { transform: translateX(-50%) rotate(-8deg) scale(.88); } }
-    .birthday-cake.blown .cake-flame { opacity: 0; transform: translate(-50%,.5rem) scale(.2); transition: opacity .25s, transform .25s; animation: none; }
-    .cake-smoke { position: absolute; left: 50%; top: -.75rem; color: #a89590; font: 1rem Arial,sans-serif; opacity: 0; transform: translateX(-50%); }
+    .birthday-cake.blown .cake-flame { opacity: 0; transform: translate(-50%,.5rem) scale(.2); animation: none; }
+    .cake-smoke { position: absolute; left: 50%; top: 17.5%; color: #d7c7c0; font: 1.25rem Arial,sans-serif; opacity: 0; transform: translateX(-50%); pointer-events: none; }
     .birthday-cake.blown .cake-smoke { animation: smoke-rise 1s ease-out both; }
     @keyframes smoke-rise { 20% { opacity: .7; } to { opacity: 0; transform: translate(-50%,-1.5rem); } }
     .cake-button { padding: .65rem 1.1rem; border: 0; border-radius: 999px; background: linear-gradient(135deg,#a94e63,#d9828e); color: #fffaf4; box-shadow: 0 5px 12px #71324633; font: 600 .9rem Arial,sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s; }
     .cake-button:hover { transform: translateY(-2px); box-shadow: 0 8px 16px #71324644; }
+    .cake-button:disabled { opacity: .62; cursor: wait; }
     .cake-button:focus-visible { outline: 3px solid #bf7181; outline-offset: 3px; }
-    .cake-message { min-height: 1.5rem; margin: .7rem 0 0 !important; color: #8e3e50 !important; font-size: .9rem !important; }
+    .cake-message { min-height: 1.5rem; margin: .7rem 0 0 !important; color: #ead9cf !important; font-size: .9rem !important; }
+    #flower-intro[hidden] { display: none !important; }
+    #flower-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: #050505; color: #f4e8df; cursor: pointer; outline: none; }
+    #flower-intro video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .flower-intro-message { position: absolute; right: 1rem; bottom: max(1.5rem,env(safe-area-inset-bottom)); left: 1rem; margin: 0; color: #eee7df; text-align: center; text-shadow: 0 2px 12px #000; font: .85rem/1.4 Arial,sans-serif; pointer-events: none; }
+    .flower-intro-message span { display: inline-block; padding: .4rem .8rem; border-radius: 999px; background: #080808b8; }
     .confetti-layer { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
     .confetti-piece { position: absolute; top: -1.5rem; left: var(--x); width: var(--size); height: calc(var(--size) * 1.55); border-radius: 2px; background: var(--color); opacity: 0; animation: confetti-fall var(--duration) cubic-bezier(.2,.65,.6,1) var(--delay) forwards; }
     @keyframes confetti-fall { 8% { opacity: 1; } to { opacity: 0; transform: translate3d(var(--drift),105vh,0) rotate(720deg); } }
@@ -302,6 +305,11 @@
       </div>
     </section>
 
+    <div id="flower-intro" hidden role="dialog" aria-modal="true" aria-labelledby="flower-intro-status" tabindex="-1">
+      <video id="flower-video" src="video/tulip_bouquet.mp4" muted playsinline preload="auto" aria-label="Animasi buket tulip mekar"></video>
+      <p class="flower-intro-message"><span id="flower-intro-status" role="status" aria-live="polite">Bunga-bunganya sedang mekar.</span></p>
+    </div>
+
     <article id="surat-content" aria-label="Surat ulang tahun">
       <button class="back-button" id="back-from-letter" type="button"><span aria-hidden="true">&#8592;</span> Kembali ke pilihan</button>
       <div class="letter-top" aria-hidden="true"><span></span> dengan tulus <span></span></div>
@@ -352,8 +360,8 @@
         <h2>Untuk hari-hari baik yang menantimu</h2>
         <p>Di hari ulang tahunmu, aku berharap hidup menyambutmu dengan banyak hal yang lembut dan baik.</p>
         <div class="birthday-cake" id="birthday-cake">
-          <div class="cake-art" aria-hidden="true"><span class="cake-candle"><i class="cake-flame"></i><i class="cake-smoke">&#8764;</i></span><span class="cake-icing"></span><span class="cake-body"></span><span class="cake-plate"></span></div>
-          <button class="cake-button" id="blow-candle" type="button">Tiup lilinnya &#10024;</button>
+          <div class="cake-art" aria-hidden="true"><img id="cake-ascii" src="video/cake_ascii_final.png" alt=""><i class="cake-flame"></i><i class="cake-smoke">&#8764;</i></div>
+          <button class="cake-button" id="blow-candle" type="button" disabled>Tiup lilinnya &#10024;</button>
           <p class="cake-message" id="cake-message" role="status" aria-live="polite">Tutup mata, buat permohonan kecil, lalu tiup lilinnya.</p>
         </div>
         <ul class="wish-list">
@@ -391,14 +399,19 @@
       const openingScreen = document.getElementById('opening-screen');
       const suratContent = document.getElementById('surat-content');
       const specialWishes = document.getElementById('special-wishes');
+      const flowerIntro = document.getElementById('flower-intro');
+      const flowerVideo = document.getElementById('flower-video');
+      const flowerIntroStatus = document.getElementById('flower-intro-status');
       const passwordScreen = document.getElementById('password-screen');
       const passwordMessage = document.getElementById('password-message');
       const passwordError = document.getElementById('password-error');
       const passwordErrorBack = document.getElementById('password-error-back');
       const birthdayCake = document.getElementById('birthday-cake');
+      const cakeAscii = document.getElementById('cake-ascii');
       const blowCandleButton = document.getElementById('blow-candle');
       const cakeMessage = document.getElementById('cake-message');
       let isTransitioning = false;
+      let flowerIntroActive = false;
 
       function startMusic() {
         music.volume = 0.35;
@@ -435,6 +448,38 @@
         musicButton.setAttribute('aria-pressed', String(playing));
         musicButton.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
         musicLabel.textContent = playing ? 'Musik menyala' : 'Musik jeda';
+      }
+
+      function finishCakeBloom() {
+        cakeAscii.src = 'video/cake_ascii_final.png';
+        birthdayCake.classList.add('ready');
+        blowCandleButton.disabled = false;
+        cakeMessage.textContent = 'Tutup mata, buat permohonan kecil, lalu tiup lilinnya.';
+      }
+
+      let cakeBloomStarted = false;
+      function startCakeBloom() {
+        if (cakeBloomStarted) return;
+        cakeBloomStarted = true;
+        blowCandleButton.disabled = true;
+        cakeMessage.textContent = 'Kue ulang tahun sedang disiapkan...';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finishCakeBloom();
+          return;
+        }
+        cakeAscii.addEventListener('load', () => {
+          if (cakeAscii.dataset.blooming !== 'true') return;
+          cakeAscii.dataset.blooming = 'false';
+          window.setTimeout(finishCakeBloom, 4000);
+        });
+        cakeAscii.addEventListener('error', () => {
+          if (cakeAscii.dataset.fallback === 'true') return;
+          cakeAscii.dataset.fallback = 'true';
+          cakeAscii.dataset.blooming = 'false';
+          finishCakeBloom();
+        });
+        cakeAscii.dataset.blooming = 'true';
+        cakeAscii.src = 'video/cake_ascii.webp';
       }
 
       musicButton.classList.add('visible');
@@ -474,7 +519,10 @@
       });
       document.getElementById('choose-wishes').addEventListener('click', () => {
         startMusic();
-        transitionView(openingScreen, specialWishes, () => document.body.classList.add('wishes-opened'));
+        transitionView(openingScreen, specialWishes, () => {
+          document.body.classList.add('wishes-opened');
+          startCakeBloom();
+        });
       });
       document.getElementById('back-to-envelope').addEventListener('click', () => {
         transitionView(choiceScreen, letterGateway, () => {
@@ -489,11 +537,52 @@
         transitionView(suratContent, openingScreen, () => document.body.classList.remove('opened'));
       });
 
+      const finishFlowerBloom = () => {
+        if (flowerIntro.dataset.ready === 'true') return;
+        flowerVideo.pause();
+        flowerIntro.dataset.ready = 'true';
+        flowerIntroStatus.textContent = 'Sentuh di mana saja untuk melanjutkan';
+      };
+      const watchFlowerBloom = () => {
+        if (!flowerIntroActive || flowerIntro.dataset.ready === 'true') return;
+        if (flowerVideo.currentTime >= 4) { finishFlowerBloom(); return; }
+        window.requestAnimationFrame(watchFlowerBloom);
+      };
       openButton.addEventListener('click', () => {
+        if (flowerIntroActive) return;
+        flowerIntroActive = true;
+        flowerIntro.dataset.ready = 'false';
+        flowerIntroStatus.textContent = 'Bunga-bunganya sedang mekar.';
+        flowerIntro.hidden = false;
+        flowerVideo.currentTime = 0;
+        flowerIntro.focus({ preventScroll: true });
+        flowerVideo.play().then(() => window.requestAnimationFrame(watchFlowerBloom)).catch(() => {
+          flowerIntro.dataset.ready = 'true';
+          flowerIntroStatus.textContent = 'Sentuh di mana saja untuk melanjutkan';
+        });
+      });
+      flowerVideo.addEventListener('timeupdate', () => {
+        if (flowerVideo.currentTime >= 4) finishFlowerBloom();
+      });
+      flowerVideo.addEventListener('error', () => {
+        flowerIntro.dataset.ready = 'true';
+        flowerIntroStatus.textContent = 'Animasi tidak dapat dimuat. Sentuh untuk melanjutkan';
+      });
+      const continueFromFlower = () => {
+        if (!flowerIntroActive || flowerIntro.dataset.ready !== 'true') return;
+        flowerIntroActive = false;
+        flowerVideo.pause();
+        flowerIntro.hidden = true;
         transitionView(letterGateway, choiceScreen, () => {
           letterGateway.hidden = true;
           choiceScreen.hidden = false;
         });
+      };
+      flowerIntro.addEventListener('click', continueFromFlower);
+      flowerIntro.addEventListener('keydown', event => {
+        if ((event.key === 'Enter' || event.key === ' ') && flowerIntro.dataset.ready === 'true') {
+          event.preventDefault(); continueFromFlower();
+        }
       });
       musicButton.addEventListener('click', () => {
         if (music.paused) music.play().then(updateMusicButton).catch(updateMusicButton);
@@ -528,5 +617,6 @@
       });
     })();
   </script>
+
 </body>
 </html>
