@@ -537,17 +537,24 @@
         transitionView(suratContent, openingScreen, () => document.body.classList.remove('opened'));
       });
 
-      const finishFlowerBloom = () => {
+      const unlockFlowerSkip = () => {
         if (flowerIntro.dataset.ready === 'true') return;
-        flowerVideo.pause();
         flowerIntro.dataset.ready = 'true';
         flowerIntroStatus.textContent = 'Sentuh di mana saja untuk melanjutkan';
       };
+      const flowerBloomDuration = 12;
+      const flowerBloomSkipPoint = 0.75;
+      const setFlowerBloomSpeed = () => {
+        if (Number.isFinite(flowerVideo.duration) && flowerVideo.duration > 0) {
+          flowerVideo.playbackRate = flowerVideo.duration / flowerBloomDuration;
+        }
+      };
       const watchFlowerBloom = () => {
         if (!flowerIntroActive || flowerIntro.dataset.ready === 'true') return;
-        if (flowerVideo.currentTime >= 4) { finishFlowerBloom(); return; }
+        if (flowerVideo.ended) { unlockFlowerSkip(); return; }
         window.requestAnimationFrame(watchFlowerBloom);
       };
+      flowerVideo.addEventListener('loadedmetadata', setFlowerBloomSpeed);
       openButton.addEventListener('click', () => {
         if (flowerIntroActive) return;
         flowerIntroActive = true;
@@ -555,6 +562,7 @@
         flowerIntroStatus.textContent = 'Bunga-bunganya sedang mekar.';
         flowerIntro.hidden = false;
         flowerVideo.currentTime = 0;
+        setFlowerBloomSpeed();
         flowerIntro.focus({ preventScroll: true });
         flowerVideo.play().then(() => window.requestAnimationFrame(watchFlowerBloom)).catch(() => {
           flowerIntro.dataset.ready = 'true';
@@ -562,8 +570,11 @@
         });
       });
       flowerVideo.addEventListener('timeupdate', () => {
-        if (flowerVideo.currentTime >= 4) finishFlowerBloom();
+        if (flowerVideo.duration > 0 && flowerVideo.currentTime / flowerVideo.duration >= flowerBloomSkipPoint) {
+          unlockFlowerSkip();
+        }
       });
+      flowerVideo.addEventListener('ended', unlockFlowerSkip);
       flowerVideo.addEventListener('error', () => {
         flowerIntro.dataset.ready = 'true';
         flowerIntroStatus.textContent = 'Animasi tidak dapat dimuat. Sentuh untuk melanjutkan';
